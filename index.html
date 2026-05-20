@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity ↔ Unreal Camera FOV Converter</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Camera FOV Converter</p>
+      <h1>Unity ↔ Unreal Engine 视角转换器</h1>
+      <p class="subtitle">
+        Unity 的 <code>Camera.fieldOfView</code> 默认是垂直 FOV；Unreal Engine 的 Camera FOV 默认是水平 FOV。
+        输入屏幕宽高比即可双向转换。
+      </p>
+    </section>
+
+    <section class="card converter" aria-label="FOV converter">
+      <div class="grid two">
+        <label class="field">
+          <span>转换方向</span>
+          <select id="direction">
+            <option value="unity-to-unreal">Unity 垂直 FOV → Unreal 水平 FOV</option>
+            <option value="unreal-to-unity">Unreal 水平 FOV → Unity 垂直 FOV</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>宽高比预设</span>
+          <select id="aspectPreset">
+            <option value="1.7777777778">16:9</option>
+            <option value="1.3333333333">4:3</option>
+            <option value="1.6">16:10</option>
+            <option value="2.3333333333">21:9</option>
+            <option value="1">1:1</option>
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid three">
+        <label class="field">
+          <span id="inputLabel">Unity 垂直 FOV</span>
+          <div class="with-unit">
+            <input id="inputFov" type="number" min="1" max="179" step="0.01" value="60">
+            <small>deg</small>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>宽</span>
+          <input id="aspectWidth" type="number" min="1" step="1" value="16">
+        </label>
+
+        <label class="field">
+          <span>高</span>
+          <input id="aspectHeight" type="number" min="1" step="1" value="9">
+        </label>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <span id="outputLabel">Unreal 水平 FOV</span>
+        <strong id="outputFov">91.49°</strong>
+        <button id="copyButton" type="button">复制结果</button>
+      </div>
+
+      <details class="formula">
+        <summary>转换公式</summary>
+        <p>垂直转水平：<code>horizontal = 2 * atan(tan(vertical / 2) * aspect)</code></p>
+        <p>水平转垂直：<code>vertical = 2 * atan(tan(horizontal / 2) / aspect)</code></p>
+        <p>其中 <code>aspect = width / height</code>，角度计算前后需要在 degree/radian 之间转换。</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
